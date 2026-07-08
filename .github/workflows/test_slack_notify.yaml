@@ -17,6 +17,7 @@ jobs:
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
+          fail_on_error: "true"
           outcome: success
           actor: test-human
           context: "test: human success -> builds"
@@ -25,6 +26,7 @@ jobs:
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
+          fail_on_error: "true"
           outcome: failure
           actor: test-human
           context: "test: human failure -> dev"
@@ -33,6 +35,7 @@ jobs:
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
+          fail_on_error: "true"
           outcome: success
           actor: dependabot[bot]
           context: "test: dependabot success -> builds-dependabot"
@@ -41,6 +44,7 @@ jobs:
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
+          fail_on_error: "true"
           outcome: failure
           actor: dependabot[bot]
           context: "test: dependabot failure -> builds-dependabot"
@@ -49,6 +53,7 @@ jobs:
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
+          fail_on_error: "true"
           outcome: success
           type: on_hold
           actor: test-human
@@ -59,6 +64,7 @@ jobs:
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
+          fail_on_error: "true"
           outcome: cancelled
           actor: test-human
           context: "test: cancelled -> no message"

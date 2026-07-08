@@ -37,6 +37,13 @@ inputs:
       identifying the notification.
     required: false
     default: ""
+  fail_on_error:
+    description: >-
+      When "true", fail the step if the Slack API call errors. Defaults to
+      "false" so production pipelines never break on Slack outages; set to
+      "true" in tests to catch silent delivery failures.
+    required: false
+    default: "false"
 
 outputs:
   posted:
@@ -116,6 +123,7 @@ runs:
       with:
         method: chat.postMessage
         token: ${{ inputs.slack_bot_token }}
+        errors: ${{ inputs.fail_on_error }}
         payload: |
           channel: "${{ steps.route.outputs.channel }}"
           text: "${{ steps.route.outputs.summary }}"
