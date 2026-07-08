@@ -3,12 +3,15 @@
 Shared composite GitHub Actions for InfraBlocks CI. Each action lives in its own
 root-level directory so it can be referenced directly by path.
 
+This repo carries **CI-baseline setup only** — steps that must run before a
+repo's `./go` tooling exists. Anything with logic in it (secret unlock,
+notifications, build/test/release behaviour) belongs in the build system as a
+rake tasklib, not here: CI is just a "thing do-er".
+
 ## Available actions
 
 - `asdf_install` — installs tools with [asdf](https://asdf-vm.com/) and caches
   the asdf directory, Ruby gems and the Poetry virtualenv.
-- `git_crypt_unlock` — decrypts the CI GPG private key with a passphrase,
-  imports it and runs `git-crypt unlock` to reveal git-crypt-encrypted files.
 
 ## Using an action
 
