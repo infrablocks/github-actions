@@ -22,14 +22,14 @@ jobs:
           actor: test-human
           context: "test: human success -> builds"
 
-      - name: human failure -> dev
+      - name: human failure -> team-dev
         uses: ./slack_notify
         with:
           slack_bot_token: ${{ secrets.SLACK_BOT_TOKEN }}
           fail_on_error: "true"
           outcome: failure
           actor: test-human
-          context: "test: human failure -> dev"
+          context: "test: human failure -> team-dev"
 
       - name: dependabot success -> builds-dependabot
         uses: ./slack_notify

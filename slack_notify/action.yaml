@@ -3,7 +3,8 @@ description: >-
   Post a build outcome to Slack in bot-token mode (chat.postMessage), owning
   channel routing in one place: cancelled/skipped runs stay silent, release
   on-hold pings go to release, dependabot runs go to builds-dependabot, and
-  human runs go to dev on failure or builds on success.
+  human runs go to team-dev on failure or builds on success. Channels are
+  addressed by ID so renames do not break routing.
 
 inputs:
   slack_bot_token:
@@ -80,23 +81,34 @@ runs:
           exit 0
         fi
 
+        # Channel IDs are used rather than names so Slack channel renames do
+        # not break routing.
+        channel_team_dev="C01TVGGB0F6"          # team-dev
+        channel_builds="C023XUE76GH"            # builds
+        channel_builds_dependabot="C03N711HVDG" # builds-dependabot
+        channel_release="C038EDCRSQJ"           # release
+
         if [ "${TYPE}" = "on_hold" ]; then
-          channel="release"
+          channel="${channel_release}"
+          channel_name="release"
           color="#ecb22e"
           emoji="⏸️"
           status_word="awaiting approval"
         elif [ "${ACTOR}" = "dependabot[bot]" ]; then
-          channel="builds-dependabot"
+          channel="${channel_builds_dependabot}"
+          channel_name="builds-dependabot"
           if [ "${outcome}" = "success" ]; then
             color="#2eb67d"; emoji="✅"; status_word="succeeded"
           else
             color="#e01e5a"; emoji="❌"; status_word="failed"
           fi
         elif [ "${outcome}" = "success" ]; then
-          channel="builds"
+          channel="${channel_builds}"
+          channel_name="builds"
           color="#2eb67d"; emoji="✅"; status_word="succeeded"
         else
-          channel="dev"
+          channel="${channel_team_dev}"
+          channel_name="team-dev"
           color="#e01e5a"; emoji="❌"; status_word="failed"
         fi
 
@@ -115,7 +127,7 @@ runs:
           echo "message=${message}"
         } >> "${GITHUB_OUTPUT}"
 
-        echo "Routed to channel '${channel}'." >&2
+        echo "Routed to channel '${channel_name}' (${channel})." >&2
 
     - name: Post to Slack
       if: steps.route.outputs.should_post == 'true'

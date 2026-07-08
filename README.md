@@ -12,7 +12,7 @@ root-level directory so it can be referenced directly by path.
 - `slack_notify` — posts a build outcome to Slack in bot-token mode, owning
   channel routing centrally (cancelled/skipped runs stay silent; release
   on-hold pings go to `release`; dependabot runs go to `builds-dependabot`;
-  human runs go to `dev` on failure or `builds` on success).
+  human runs go to `team-dev` on failure or `builds` on success).
 
 ## Using an action
 
