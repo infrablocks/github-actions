@@ -7,6 +7,8 @@ root-level directory so it can be referenced directly by path.
 
 - `asdf_install` — installs tools with [asdf](https://asdf-vm.com/) and caches
   the asdf directory, Ruby gems and the Poetry virtualenv.
+- `git_crypt_unlock` — decrypts the CI GPG private key with a passphrase,
+  imports it and runs `git-crypt unlock` to reveal git-crypt-encrypted files.
 
 ## Using an action
 
