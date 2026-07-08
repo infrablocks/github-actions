@@ -7,7 +7,7 @@ inputs:
   encryption-passphrase:
     description: >-
       Passphrase used to decrypt the OpenSSL-encrypted CI GPG private key.
-      Consumers pass ${{ secrets.ENCRYPTION_PASSPHRASE }}.
+      Consumers pass the ENCRYPTION_PASSPHRASE secret.
     required: true
   encrypted-key-path:
     description: >-
