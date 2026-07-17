@@ -12,6 +12,8 @@ rake tasklib, not here: CI is just a "thing do-er".
 
 - `asdf_install` — installs tools with [asdf](https://asdf-vm.com/) and caches
   the asdf directory, Ruby gems and the Poetry virtualenv.
+- `skip_ci_check` — inspects a commit message and reports whether CI should be
+  skipped (`[no ci]`, `[skip ci]` or `[ci skip]`).
 
 ## Using an action
 
@@ -22,6 +24,22 @@ workflow:
 steps:
   - uses: actions/checkout@v4
   - uses: infrablocks/github-actions/asdf_install@v1
+```
+
+### `skip_ci_check`
+
+Use this in a lightweight gate job whose output later jobs check before running:
+
+```yaml
+  skip-ci-check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_skip_ci: ${{ steps.skip_ci_check.outputs.should_skip_ci }}
+    steps:
+      - id: skip_ci_check
+        uses: infrablocks/github-actions/skip_ci_check@v1
+        with:
+          commit_message: ${{ github.event.head_commit.message }}
 ```
 
 ## Releases

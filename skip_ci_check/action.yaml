@@ -1,0 +1,32 @@
+name: Skip CI check
+description: Determine whether the triggering commit requests CI be skipped.
+
+inputs:
+  commit_message:
+    description: >-
+      The commit message to inspect, typically
+      `${{ github.event.head_commit.message }}`.
+    required: true
+
+outputs:
+  should_skip_ci:
+    description: >-
+      `"true"` if the commit message requests CI be skipped, otherwise
+      `"false"`.
+    value: ${{ steps.skip_ci_check.outputs.should_skip_ci }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: skip_ci_check
+      shell: bash
+      env:
+        HEAD_COMMIT_MESSAGE: ${{ inputs.commit_message }}
+      run: |
+        if [[ "$HEAD_COMMIT_MESSAGE" == *"[no ci]"* ]] \
+          || [[ "$HEAD_COMMIT_MESSAGE" == *"[skip ci]"* ]] \
+          || [[ "$HEAD_COMMIT_MESSAGE" == *"[ci skip]"* ]]; then
+          echo "should_skip_ci=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "should_skip_ci=false" >> "$GITHUB_OUTPUT"
+        fi
