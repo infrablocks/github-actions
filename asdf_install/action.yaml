@@ -13,7 +13,7 @@ runs:
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: ~/.asdf
-        key: asdf-${{ hashFiles('**/.tool-versions') }}
+        key: asdf-${{ runner.arch }}-${{ hashFiles('**/.tool-versions') }}
     - name: Install asdf tools
       if: steps.cache.outputs.cache-hit != 'true'
       uses: asdf-vm/actions/install@9cd779f40fe38688dd19505ccbc4eaaf018b44e7
@@ -21,9 +21,9 @@ runs:
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: vendor/bundle
-        key: gems-${{ hashFiles('**/Gemfile.lock') }}
+        key: gems-${{ runner.arch }}-${{ hashFiles('**/Gemfile.lock') }}
     - name: Cache Poetry virtualenv
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: ~/.cache/pypoetry/virtualenvs
-        key: poetry-${{ hashFiles('**/poetry.lock') }}
+        key: poetry-${{ runner.arch }}-${{ hashFiles('**/poetry.lock') }}
